@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindFlex - Premium Trivia Quiz</title>
+    <!-- Modern Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-glow bg-glow-1"></div>
+    <div class="background-glow bg-glow-2"></div>
+
+    <main class="app-container">
+        <!-- START SCREEN -->
+        <section id="start-screen" class="screen active">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </div>
+                <h1>MindFlex</h1>
+                <p class="tagline">Expand your boundaries, test your knowledge</p>
+            </div>
+            
+            <div class="card glass-card start-card">
+                <h2>Welcome to Trivia Challenge</h2>
+                <p class="description">Test your expertise in Science, Geography, History, Literature, Sports, and Technology. You will be served 10 questions. Good luck!</p>
+                
+                <div class="input-group">
+                    <label for="username-input">Enter Your Name</label>
+                    <input type="text" id="username-input" placeholder="Type your name..." autocomplete="off" maxlength="20">
+                    <span class="error-msg" id="name-error">Please enter your name to start!</span>
+                </div>
+                
+                <button id="start-btn" class="btn btn-primary">
+                    <span>Begin Challenge</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quiz-screen" class="screen">
+            <header class="quiz-header">
+                <div class="quiz-info">
+                    <span class="question-counter">Question <strong id="current-q-num">1</strong> of <span id="total-q-num">10</span></span>
+                </div>
+                <div class="live-score">
+                    Score: <strong id="current-score">0</strong>
+                </div>
+            </header>
+
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar" style="width: 10%;"></div>
+            </div>
+
+            <div class="card glass-card quiz-card">
+                <div class="question-container">
+                    <h3 id="question-text">Loading question...</h3>
+                </div>
+
+                <div id="options-container" class="options-grid">
+                    <!-- Options injected dynamically by JS -->
+                </div>
+                
+                <div class="quiz-actions">
+                    <button id="submit-btn" class="btn btn-primary" disabled>
+                        <span>Submit Answer</span>
+                    </button>
+                    <button id="next-btn" class="btn btn-secondary hidden">
+                        <span>Next Question</span>
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUMMARY SCREEN -->
+        <section id="summary-screen" class="screen">
+            <div class="card glass-card summary-card">
+                <div class="trophy-container">
+                    <div class="trophy-glow"></div>
+                    <svg class="trophy-svg" viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path>
+                        <path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z"></path>
+                    </svg>
+                </div>
+
+                <h2 id="congrats-text">Congratulations!</h2>
+                <p class="summary-desc">You completed the MindFlex Trivia Challenge.</p>
+
+                <!-- Circle Score Chart -->
+                <div class="score-circle-wrapper">
+                    <svg class="circle-svg" viewBox="0 0 120 120">
+                        <circle class="circle-bg" cx="60" cy="60" r="50"></circle>
+                        <circle id="circle-progress" class="circle-progress" cx="60" cy="60" r="50" style="stroke-dashoffset: 314;"></circle>
+                    </svg>
+                    <div class="score-display">
+                        <span id="final-percentage">0%</span>
+                        <span class="score-fraction" id="final-score-fraction">0/10</span>
+                    </div>
+                </div>
+
+                <div class="summary-feedback">
+                    <p id="player-greeting">Great job, Player!</p>
+                    <p id="performance-msg">That's a nice attempt. Keep it up!</p>
+                </div>
+
+                <button id="restart-btn" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    <span>Play Again</span>
+                </button>
+            </div>
+        </section>
+    </main>
+    
+    <script src="app.js"></script>
+</body>
+</html>
